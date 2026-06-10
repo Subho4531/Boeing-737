@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A cinematic Boeing 737 landing page concept with runway telemetry, aircraft media, and a 3D final-approach scene."
+    />
+    <title>Boeing 737 | Final Approach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="brand-mark" href="#top" aria-label="Boeing 737 landing page home">
+        <span>737</span>
+        <small>Final approach</small>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#envelope">Envelope</a>
+        <a href="#systems">Systems</a>
+        <a href="#media">Media</a>
+      </nav>
+      <a class="header-cta" href="#contact">
+        <span>Route brief</span>
+        <span aria-hidden="true">-&gt;</span>
+      </a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-label="Boeing 737 final approach">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/737-max-landing.jpg" alt="" />
+        </div>
+        <canvas id="aircraft-canvas" aria-hidden="true"></canvas>
+        <div class="hud-grid" aria-hidden="true">
+          <span class="glide-path"></span>
+          <span class="runway-axis"></span>
+          <span class="scan-line scan-line-a"></span>
+          <span class="scan-line scan-line-b"></span>
+        </div>
+
+        <div class="hero-inner">
+          <p class="eyebrow" data-reveal>737 max family / runway 27</p>
+          <h1 data-reveal>Boeing 737</h1>
+          <p class="hero-copy" data-reveal>
+            A single-aisle workhorse staged as a precision approach: range, commonality,
+            cabin throughput, and flight-deck confidence brought into one instrument-rated
+            product story.
+          </p>
+          <div class="hero-actions" data-reveal>
+            <a class="button button-primary" href="#envelope">
+              <span>Explore envelope</span>
+              <span aria-hidden="true">-&gt;</span>
+            </a>
+            <a class="button button-ghost" href="#systems">
+              <span>Inspect systems</span>
+              <span aria-hidden="true">v</span>
+            </a>
+          </div>
+          <dl class="hero-metrics" data-reveal>
+            <div>
+              <dt>Family range</dt>
+              <dd><span data-counter data-target="3800">0</span> nm</dd>
+            </div>
+            <div>
+              <dt>Wingspan</dt>
+              <dd>35.9 m</dd>
+            </div>
+            <div>
+              <dt>Max seats</dt>
+              <dd><span data-counter data-target="230">0</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="approach-readout" aria-label="Final approach telemetry" data-reveal>
+          <div class="readout-row">
+            <span>GS</span>
+            <strong>142 kt</strong>
+          </div>
+          <div class="readout-row">
+            <span>ALT</span>
+            <strong>2,600 ft</strong>
+          </div>
+          <div class="readout-row">
+            <span>MODE</span>
+            <strong>APP SEL</strong>
+          </div>
+          <div class="readout-bar" aria-hidden="true">
+            <span></span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="approach-strip" aria-label="737 MAX performance highlights">
+        <div class="strip-label">
+          <span>Data strip</span>
+          <strong>737 MAX public specs</strong>
+        </div>
+        <div class="strip-metric" data-reveal>
+          <span>Fuel and CO2</span>
+          <strong>20% lower</strong>
+        </div>
+        <div class="strip-metric" data-reveal>
+          <span>Noise footprint</span>
+          <strong>50% smaller</strong>
+        </div>
+        <div class="strip-metric" data-reveal>
+          <span>Engines</span>
+          <strong>LEAP-1B</strong>
+        </div>
+        <div class="strip-metric" data-reveal>
+          <span>Fleet model</span>
+          <strong>Common type</strong>
+        </div>
+      </section>
+
+      <section class="section envelope-section" id="envelope">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">flight envelope / route planning</p>
+          <h2>Single-aisle reach, drawn like an approach plate.</h2>
+          <p>
+            The 737 family story becomes a working map: range arcs, variant deltas,
+            runway rhythm, and the operational economics airlines actually scan.
+          </p>
+        </div>
+
+        <div class="envelope-layout">
+          <div class="range-map" data-reveal aria-label="Illustrative route range map">
+            <div class="map-grid" aria-hidden="true"></div>
+            <span class="range-arc range-arc-one" aria-hidden="true"></span>
+            <span class="range-arc range-arc-two" aria-hidden="true"></span>
+            <span class="range-arc range-arc-three" aria-hidden="true"></span>
+            <span class="route-line" aria-hidden="true"></span>
+            <span class="pin pin-sea">SEA</span>
+            <span class="pin pin-ist">IST</span>
+            <span class="pin pin-bom">BOM</span>
+            <span class="pin pin-kul">KUL</span>
+            <div class="map-caption">
+              <span>illustrative range sweep</span>
+              <strong>3,100-3,800 nm</strong>
+            </div>
+          </div>
+
+          <div class="variant-console" data-reveal>
+            <div class="console-top">
+              <span>Variant selector</span>
+              <strong id="variant-title">737-8</strong>
+            </div>
+            <div class="variant-tabs" role="tablist" aria-label="737 MAX variants">
+              <button class="variant-tab" type="button" role="tab" data-variant="737-7">
+                737-7
+              </button>
+              <button
+                class="variant-tab is-active"
+                type="button"
+                role="tab"
+                data-variant="737-8"
+                aria-selected="true"
+              >
+                737-8
+              </button>
+              <button class="variant-tab" type="button" role="tab" data-variant="737-9">
+                737-9
+              </button>
+              <button class="variant-tab" type="button" role="tab" data-variant="737-10">
+                737-10
+              </button>
+            </div>
+            <dl class="variant-stats">
+              <div>
+                <dt>2-class seats</dt>
+                <dd id="variant-seats">162-178</dd>
+              </div>
+              <div>
+                <dt>Range</dt>
+                <dd id="variant-range">3,500 nm</dd>
+              </div>
+              <div>
+                <dt>Length</dt>
+                <dd id="variant-length">39.52 m</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd id="variant-role">Core-market versatility</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section systems-section" id="systems">
+        <div class="systems-copy" data-reveal>
+          <p class="eyebrow">by design / airframe logic</p>
+          <h2>Every visible line has an operational job.</h2>
+          <p>
+            The page motif treats the aircraft like a technical drawing in motion:
+            winglets as range discipline, engines as acoustic and fuel levers, and
+            commonality as the quiet force behind fleet efficiency.
+          </p>
+        </div>
+
+        <div class="systems-board" data-reveal>
+          <div class="blueprint-plane" aria-hidden="true">
+            <span class="plane-fuselage"></span>
+            <span class="plane-wing plane-wing-left"></span>
+            <span class="plane-wing plane-wing-right"></span>
+            <span class="plane-tail"></span>
+            <span class="callout callout-a">winglet vector</span>
+            <span class="callout callout-b">LEAP-1B nacelle</span>
+            <span class="callout callout-c">single-type fleet</span>
+          </div>
+          <div class="feature-list">
+            <article class="feature-row">
+              <span class="feature-index">01</span>
+              <div>
+                <h3>Advanced Technology winglets</h3>
+                <p>Split geometry turns the wingtip into a repeatable efficiency signal.</p>
+              </div>
+            </article>
+            <article class="feature-row">
+              <span class="feature-index">02</span>
+              <div>
+                <h3>Cleaner, quieter profile</h3>
+                <p>Higher-bypass engines and chevron nacelles reinforce the low-noise story.</p>
+              </div>
+            </article>
+            <article class="feature-row">
+              <span class="feature-index">03</span>
+              <div>
+                <h3>Common flightline rhythm</h3>
+                <p>Shared pilot, cabin, maintenance, ramp, and spares practices reduce friction.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="media-section" id="media" aria-label="Aircraft media details">
+        <div class="media-heading" data-reveal>
+          <p class="eyebrow">media rhythm / cockpit to wingtip</p>
+          <h2>From flight deck glass to wingtip geometry.</h2>
+        </div>
+        <div class="media-grid">
+          <figure class="media-frame media-wide" data-reveal>
+            <img
+              src="assets/737-max-cockpit.jpg"
+              alt="Cockpit of a Boeing 737 MAX aircraft with instrument panels and displays."
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Flight deck</span>
+              <strong>Digital scan, tactile cadence</strong>
+            </figcaption>
+          </figure>
+          <figure class="media-frame media-tall" data-reveal>
+            <img
+              src="assets/737-winglet.jpg"
+              alt="A Boeing 737 winglet seen from inside the aircraft."
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Wingtip</span>
+              <strong>Efficiency made visible</strong>
+            </figcaption>
+          </figure>
+          <div class="radio-card" data-reveal>
+            <span>ATC / FIELD NOTE</span>
+            <p>
+              Cleared visual. Keep the design language close to the runway: exact marks,
+              hard light, instrument numerals, and enough sky to feel the descent.
+            </p>
+            <div class="radio-timeline" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ops-band" aria-label="Fleet commonality highlights">
+        <div class="ops-item" data-reveal>
+          <span>Pilots</span>
+          <strong>same type logic</strong>
+        </div>
+        <div class="ops-item" data-reveal>
+          <span>Cabin teams</span>
+          <strong>familiar flow</strong>
+        </div>
+        <div class="ops-item" data-reveal>
+          <span>Maintenance</span>
+          <strong>common program</strong>
+        </div>
+        <div class="ops-item" data-reveal>
+          <span>Ramp</span>
+          <strong>repeatable turns</strong>
+        </div>
+      </section>
+
+      <section class="final-cta" id="contact">
+        <div class="cta-runway" aria-hidden="true"></div>
+        <div class="cta-copy" data-reveal>
+          <p class="eyebrow">final / route brief</p>
+          <h2>Put the 737 story on short final.</h2>
+          <p>
+            A landing-page concept built for high-impact presentation: cinematic first
+            contact, precise data, real aircraft texture, and a living 3D approach layer.
+          </p>
+          <a class="button button-primary" href="#top">
+            <span>Back to runway</span>
+            <span aria-hidden="true">^</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Independent visual concept. Aircraft specifications and public product claims are
+        sourced from Boeing public 737 MAX material; imagery credits are listed in
+        <a href="assets/ASSETS.md">assets/ASSETS.md</a>.
+      </p>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
